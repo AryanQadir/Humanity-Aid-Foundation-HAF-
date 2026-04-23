@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+    <h2>Admin Panel</h2>
+    <button onclick="loadData()">Load Donations</button>
+
+    <ul id="list"></ul>
+
+    <script>
+        function loadData() {
+            fetch("/donations")
+                .then(res => res.json())
+                .then(data => {
+                    let list = document.getElementById("list");
+                    list.innerHTML = "";
+                    data.forEach(d => {
+                        list.innerHTML += `<li>${d.name} - ${d.amount}</li>`;
+                    });
+                });
+        }
+    </script>
+
+</body>
+
+</html>
